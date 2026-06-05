@@ -1,3 +1,5 @@
+from pydoc_data.topics import topics
+
 from pdf_utils import extract_text
 from fastapi import FastAPI, UploadFile
 import shutil
@@ -7,6 +9,8 @@ from search_utils import search_text
 from gemini_utils import generate_answer
 from search_utils import search_text
 from fastapi.middleware.cors import CORSMiddleware
+from topic_utils import extract_topics
+
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
@@ -33,12 +37,71 @@ async def upload_pdf(file: UploadFile):
         shutil.copyfileobj(file.file, buffer)
 
     text = extract_text(filepath)
+
     storage.stored_text = text
 
     return {
         "filename": file.filename,
-        "characters": len(text),
-        "preview": text[:500]
+        "status": "uploaded successfully"
+    }
+
+@app.get("/topics")
+def get_topics():
+
+    text = storage.stored_text
+
+    if not text:
+        return {
+            "error": "No PDF uploaded"
+        }
+
+    topics = extract_topics(text)
+
+    storage.stored_topics = topics
+
+    return {
+        "topics": topics
+    }
+
+@app.get("/notes")
+def get_notes(topic: str):
+
+    return {
+        "notes": f"""
+Summary for {topic}
+
+• Important concept
+• Frequently asked in exams
+• Revise carefully
+"""
+    }
+
+@app.get("/quiz")
+def generate_quiz():
+
+    return {
+        "quiz": [
+            {
+                "question": "What is Backtracking?",
+                "options": [
+                    "Sorting Algorithm",
+                    "Problem Solving Technique",
+                    "Database",
+                    "Operating System"
+                ],
+                "answer": "Problem Solving Technique"
+            },
+            {
+                "question": "Which problem uses Backtracking?",
+                "options": [
+                    "N Queens",
+                    "Merge Sort",
+                    "Binary Search",
+                    "Heap Sort"
+                ],
+                "answer": "N Queens"
+            }
+        ]
     }
 
 @app.get("/ask")

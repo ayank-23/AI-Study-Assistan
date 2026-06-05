@@ -36,6 +36,21 @@ QUESTION:
 ANSWER:
 """
 
-    response = model.generate_content(prompt)
+    try:
+        response = model.generate_content(prompt)
+        return response.text
 
-    return response.text
+    except Exception as e:
+
+        print("Gemini Error:", e)
+
+        return """
+Gemini is temporarily unavailable.
+
+Possible reasons:
+- API quota exceeded
+- Network issue
+- Invalid API key
+
+Please try again later.
+"""
