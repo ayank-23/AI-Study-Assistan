@@ -10,6 +10,7 @@ from gemini_utils import generate_answer
 from search_utils import search_text
 from fastapi.middleware.cors import CORSMiddleware
 from topic_utils import extract_topics
+from notes_utils import generate_notes
 
 app = FastAPI()
 app.add_middleware(
@@ -66,14 +67,20 @@ def get_topics():
 @app.get("/notes")
 def get_notes(topic: str):
 
-    return {
-        "notes": f"""
-Summary for {topic}
+    text = storage.stored_text
 
-• Important concept
-• Frequently asked in exams
-• Revise carefully
-"""
+    if not text:
+        return {
+            "notes": "No PDF uploaded"
+        }
+
+    notes = generate_notes(
+        text,
+        topic
+    )
+
+    return {
+        "notes": notes
     }
 
 @app.get("/quiz")
