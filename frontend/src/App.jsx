@@ -15,6 +15,11 @@ function App() {
   const [score, setScore] = useState(null)
   const [quizFeedback, setQuizFeedback] = useState([])
 
+  const [loadingTopics, setLoadingTopics] = useState(false)
+  const [loadingNotes, setLoadingNotes] = useState(false)
+  const [loadingQuiz, setLoadingQuiz] = useState(false)
+  const [loadingAnswer, setLoadingAnswer] = useState(false)
+
   async function uploadPDF() {
 
     if (!file) {
@@ -43,35 +48,43 @@ function App() {
 
   async function generateTopics() {
 
-    const response = await fetch(
-      "http://127.0.0.1:8000/topics"
-    )
+  setLoadingTopics(true)
 
-    const data = await response.json()
+  const response = await fetch(
+    "http://127.0.0.1:8000/topics"
+  )
 
-    console.log(data)
+  const data = await response.json()
 
-    setTopics(data.topics)
-  }
+  setTopics(data.topics)
+
+  setLoadingTopics(false)
+}
 
   async function generateNotes(topic) {
 
-    const response = await fetch(
-      `http://127.0.0.1:8000/notes?topic=${topic}`
-    )
+  setLoadingNotes(true)
 
-    const data = await response.json()
+  const response = await fetch(
+    `http://127.0.0.1:8000/notes?topic=${topic}`
+  )
 
-    setNotes(data.notes)
-  }
+  const data = await response.json()
+
+  setNotes(data.notes)
+
+  setLoadingNotes(false)
+}
 
   async function askQuestion() {
+    setLoadingAnswer(true)
 
     const response = await fetch(
       `http://127.0.0.1:8000/ask?question=${question}`
     )
 
     const data = await response.json()
+    
 
     setChatHistory([
       ...chatHistory,
@@ -84,24 +97,29 @@ function App() {
         text: data.answer
       }
     ])
+    setLoadingAnswer(false)
 
     setQuestion("")
   }
 
   async function generateQuiz() {
 
-    const response = await fetch(
-      "http://127.0.0.1:8000/quiz"
-    )
+  setLoadingQuiz(true)
 
-    const data = await response.json()
+  const response = await fetch(
+    "http://127.0.0.1:8000/quiz"
+  )
 
-    setQuiz(data.quiz)
+  const data = await response.json()
 
-    setSelectedAnswers({})
-    setScore(null)
-    setQuizFeedback([])
-  }
+  setQuiz(data.quiz)
+
+  setSelectedAnswers({})
+  setScore(null)
+  setQuizFeedback([])
+
+  setLoadingQuiz(false)
+}
 
   function submitQuiz() {
 
@@ -173,6 +191,11 @@ function App() {
         Generate Topics
       </button>
 
+      {
+  loadingTopics &&
+  <p>Generating Topics...</p>
+}
+
       <hr />
 
       {/* Topics */}
@@ -208,6 +231,11 @@ function App() {
 
       <h3>Study Notes</h3>
 
+      {
+  loadingNotes &&
+  <p>Generating Notes...</p>
+}
+
       <pre>{notes}</pre>
 
       <hr />
@@ -225,6 +253,11 @@ function App() {
       >
         Generate Quiz
       </button>
+
+      {
+  loadingQuiz &&
+  <p>Generating Quiz...</p>
+}
 
       {
         quiz.map((q, index) => (
@@ -379,6 +412,11 @@ function App() {
       >
         Ask
       </button>
+
+      {
+  loadingAnswer &&
+  <p>Thinking...</p>
+}
 
       <div
         style={{
