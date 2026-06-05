@@ -11,6 +11,7 @@ from search_utils import search_text
 from fastapi.middleware.cors import CORSMiddleware
 from topic_utils import extract_topics
 from notes_utils import generate_notes
+from quiz_utils import generate_quiz
 
 app = FastAPI()
 app.add_middleware(
@@ -84,31 +85,19 @@ def get_notes(topic: str):
     }
 
 @app.get("/quiz")
-def generate_quiz():
+def get_quiz():
+
+    text = storage.stored_text
+
+    if not text:
+        return {
+            "quiz": []
+        }
+
+    quiz = generate_quiz(text)
 
     return {
-        "quiz": [
-            {
-                "question": "What is Backtracking?",
-                "options": [
-                    "Sorting Algorithm",
-                    "Problem Solving Technique",
-                    "Database",
-                    "Operating System"
-                ],
-                "answer": "Problem Solving Technique"
-            },
-            {
-                "question": "Which problem uses Backtracking?",
-                "options": [
-                    "N Queens",
-                    "Merge Sort",
-                    "Binary Search",
-                    "Heap Sort"
-                ],
-                "answer": "N Queens"
-            }
-        ]
+        "quiz": quiz
     }
 
 @app.get("/ask")
