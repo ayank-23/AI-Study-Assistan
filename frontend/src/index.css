@@ -109,3 +109,22 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+.topic-btn {
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  margin-bottom: 10px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #334155;
+  color: white;
+
+  cursor: pointer;
+}
+
+.topic-btn:hover {
+  background: #475569;
+}

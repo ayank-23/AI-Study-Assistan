@@ -1,10 +1,12 @@
 import os
+import traceback
 from dotenv import load_dotenv
 import google.generativeai as genai
 
 load_dotenv()
 
 api_key = os.getenv("GEMINI_API_KEY")
+print("API KEY:", api_key)
 
 genai.configure(api_key=api_key)
 
@@ -12,20 +14,34 @@ model = genai.GenerativeModel(
     "gemini-2.5-flash"
 )
 
-def generate_answer(context, question):
+def generate_answer(
+    context,
+    question,
+    history
+):
+
+    history_text = ""
+
+    for message in history:
+
+        role = message["role"]
+        text = message["text"]
+
+        history_text += f"{role}: {text}\n"
 
     prompt = f"""
 You are an AI study assistant.
 
-Use only the provided notes.
+Use the uploaded notes as the primary source.
 
-If the notes contain the answer:
-- Explain clearly.
-- Use complete sentences.
-- Give examples if possible.
+If the notes contain relevant information:
+Answer using the notes.
 
-If the notes do not contain the answer:
-Say "The answer is not available in the uploaded notes."
+If the notes are incomplete:
+Use your own knowledge to provide a complete answer.
+
+CHAT HISTORY:
+{history_text}
 
 NOTES:
 {context}
@@ -37,12 +53,14 @@ ANSWER:
 """
 
     try:
+
         response = model.generate_content(prompt)
+
         return response.text
 
     except Exception as e:
-
-        print("Gemini Error:", e)
+        print("Gemini Error:", repr(e))
+        traceback.print_exc()
 
         return """
 Gemini is temporarily unavailable.

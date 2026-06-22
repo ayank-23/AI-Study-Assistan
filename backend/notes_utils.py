@@ -1,3 +1,5 @@
+import traceback
+
 from gemini_utils import model
 
 def generate_notes(text, topic):
@@ -26,7 +28,8 @@ Instructions:
         return response.text
 
     except Exception as e:
-        print("Gemini Error:", e)
+        print("Gemini Error:", repr(e))
+        traceback.print_exc()
 
         return f"""
 Summary for {topic}

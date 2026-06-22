@@ -1,31 +1,23 @@
+import traceback
+
 from gemini_utils import model
 import json
 
 def generate_quiz(text):
 
     prompt = f"""
-Generate 5 multiple choice questions from these notes.
+Generate EXACTLY 20 multiple-choice questions from these notes.
 
-IMPORTANT:
-Return ONLY raw JSON.
-Do not use markdown.
-Do not use ```json.
-Do not add explanations.
+Return ONLY a valid JSON array.
 
-Format:
+Each object in the array must have these fields:
+- "question"
+- "options" (an array of exactly 4 strings)
+- "answer"
+- "topic"
 
-[
-  {{
-    "question": "...",
-    "options": [
-      "...",
-      "...",
-      "...",
-      "..."
-    ],
-    "answer": "..."
-  }}
-]
+Do not include markdown or code fences.
+Do not include explanations.
 
 NOTES:
 {text[:12000]}
@@ -56,22 +48,19 @@ NOTES:
         return json.loads(quiz_text)
 
     except Exception as e:
-
-        print("Gemini Error:", e)
+        print("Gemini Error:", repr(e))
+        traceback.print_exc()
 
         return [
-            {
-                "question":
-                "What is Backtracking?",
-
-                "options": [
-                    "Sorting Algorithm",
-                    "Problem Solving Technique",
-                    "Database",
-                    "Operating System"
-                ],
-
-                "answer":
-                "Problem Solving Technique"
-            }
-        ]
+    {
+        "question": "What is Backtracking?",
+        "options": [
+            "Sorting Algorithm",
+            "Problem Solving Technique",
+            "Database",
+            "Operating System"
+        ],
+        "answer": "Problem Solving Technique",
+        "topic": "Backtracking"
+    }
+]

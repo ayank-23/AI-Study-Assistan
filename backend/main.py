@@ -12,6 +12,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from topic_utils import extract_topics
 from notes_utils import generate_notes
 from quiz_utils import generate_quiz
+from pydantic import BaseModel
+
+class ChatRequest(BaseModel):
+    question: str
+    history: list
 
 app = FastAPI()
 app.add_middleware(
@@ -100,8 +105,11 @@ def get_quiz():
         "quiz": quiz
     }
 
-@app.get("/ask")
-def ask(question: str):
+@app.post("/ask")
+def ask(data: ChatRequest):
+
+    question = data.question
+    history = data.history
 
     text = storage.stored_text
 
@@ -119,8 +127,9 @@ def ask(question: str):
 
     answer = generate_answer(
     context,
-    question
-    )
+    question,
+    history
+)
 
     return {
     "question": question,
