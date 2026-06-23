@@ -3,13 +3,17 @@ import {
   BookOpen,
   ClipboardList,
   MessageSquare,
+  BrainCircuit,
 } from "lucide-react";
 
 function Sidebar({ page, setPage }) {
   return (
     <div className="sidebar">
-      <h2 className="logo">🤖 Study AI</h2>
-
+      <div className="logo">
+  <BrainCircuit size={32} />
+  <span>StudyAI</span>
+</div>
+    <div className="Sidebar-buttons">
       <button onClick={() => setPage("dashboard")}>
   <LayoutDashboard size={18} />
   <span>Dashboard</span>
@@ -29,6 +33,7 @@ function Sidebar({ page, setPage }) {
   <MessageSquare size={18} />
   <span>Chat</span>
 </button>
+</ div>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ClipboardCheck,CheckCheck} from "lucide-react";
 
 function Quiz({ setPage }) {
   const [quiz, setQuiz] = useState([]);
@@ -72,7 +73,10 @@ function Quiz({ setPage }) {
   return (
     <div>
 
-      <h1>📝 AI Quiz</h1>
+      <h1 className="page-title">
+  <ClipboardCheck size={52} />
+  <span>AI Quiz</span>
+</h1>
 
       {!quiz.length && (
         <button
@@ -175,35 +179,32 @@ function Quiz({ setPage }) {
 
           </div>
 
-          <div className="nav-buttons">
-
+         <div className="nav-buttons">
   <button
+    className="quiz-nav-btn"
     disabled={currentQuestion === 0}
-    onClick={() =>
-      setCurrentQuestion(currentQuestion - 1)
-    }
+    onClick={() => setCurrentQuestion(currentQuestion - 1)}
   >
-    ⬅ Previous
+    ← Previous
   </button>
 
   {currentQuestion === quiz.length - 1 ? (
     <button
+      className="quiz-nav-btn primary"
       disabled={selectedAnswers[currentQuestion] == null}
       onClick={submitQuiz}
     >
-      Submit Quiz
+      Submit Quiz ✓
     </button>
   ) : (
     <button
+      className="quiz-nav-btn primary"
       disabled={selectedAnswers[currentQuestion] == null}
-      onClick={() =>
-        setCurrentQuestion(currentQuestion + 1)
-      }
+      onClick={() => setCurrentQuestion(currentQuestion + 1)}
     >
-      Next ➡
+      Next →
     </button>
   )}
-
 </div>
 
         </>
@@ -214,10 +215,13 @@ function Quiz({ setPage }) {
 
       {submitted && (
         <div className="results-card">
-          <h1>🎉 Quiz Completed!</h1>
+          <div className="quiz-complete-header">
+          <CheckCheck size={60} />
+          <span>Quiz Completed!</span>
+          </div>
 
           <h2>
-  🎉 Score: {score}/{quiz.length} (
+   Score: {score}/{quiz.length} (
   {Math.round((score / quiz.length) * 100)}%)
 </h2>
 

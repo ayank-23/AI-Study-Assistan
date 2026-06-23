@@ -15,11 +15,22 @@ function App() {
       <Sidebar page={page} setPage={setPage} />
 
       <div className="main-content">
-        {page === "dashboard" && <Dashboard />}
-        {page === "topics" && <Topics />}
-        {page === "quiz" && <Quiz setPage={setPage} />}
-        {page === "chat" && <Chat />}
-      </div>
+  <div style={{ display: page === "dashboard" ? "block" : "none" }}>
+    <Dashboard />
+  </div>
+
+  <div style={{ display: page === "topics" ? "block" : "none" }}>
+    <Topics />
+  </div>
+
+  <div style={{ display: page === "quiz" ? "block" : "none" }}>
+    <Quiz setPage={setPage} />
+  </div>
+
+  <div style={{ display: page === "chat" ? "block" : "none" }}>
+    <Chat />
+  </div>
+</div>
     </div>
   );
 }

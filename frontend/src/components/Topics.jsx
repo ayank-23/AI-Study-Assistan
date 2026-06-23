@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
+import {
+  Layers3,
+  BookText,
+  Sparkles,
+  LoaderCircle,
+} from "lucide-react";
 
 function Topics() {
   const [topics, setTopics] = useState("");
@@ -51,13 +57,23 @@ function Topics() {
 
   return (
     <div>
-      <h1>📚 Topics</h1>
+      <h1 className="page-title">
+  <Layers3 size={52} />
+  <span>Topics</span>
+</h1>
 
       {loadingTopics ? (
         <div className="loading-box">
           <div className="spinner"></div>
-          <h3>Analyzing your PDF...</h3>
-          <p>🤖 AI is extracting important study topics.</p>
+          <h3>
+  <LoaderCircle className="spin-icon" size={22} />
+  Analyzing your PDF...
+</h3>
+
+<p>
+  <Sparkles size={16} />
+  AI is extracting important study topics.
+</p>
         </div>
       ) : (
         <div className="topics-layout">
@@ -87,8 +103,16 @@ function Topics() {
             {loadingNotes ? (
               <div className="loading-box">
                 <div className="spinner"></div>
-                <h3>Generating Notes...</h3>
-                <p>📖 AI is preparing your study material.</p>
+                <h3>
+  <LoaderCircle className="spin-icon" size={22} />
+  Generating Notes...
+</h3>
+
+<p>
+  <BookText size={16} />
+  AI is preparing your study material.
+
+</p>
               </div>
             ) : notes ? (
               <div className="markdown-content">
@@ -96,7 +120,15 @@ function Topics() {
               </div>
             ) : (
               <div className="loading-box">
-                <p>👈 Select a topic from the left to generate AI notes.</p>
+                <div className="empty-notes">
+  <BookText size={42} />
+
+  <h3>No Topic Selected</h3>
+
+  <p>
+    Select a topic from the left to generate AI-powered study notes.
+  </p>
+</div>
               </div>
             )}
           </div>

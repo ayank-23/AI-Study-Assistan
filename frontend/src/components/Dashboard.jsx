@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { FileUp } from "lucide-react";
 
 function Dashboard() {
   const [file, setFile] = useState(null);
@@ -33,23 +34,73 @@ function Dashboard() {
 
   return (
     <div>
-      <h1>🤖 AI Study Assistant</h1>
-      <p>Upload your study material and let AI help you learn faster.</p>
+      <h1 className="hero-title">
+  Master Your Studies with AI 
+</h1>
+
+<p className="hero-subtitle">
+  Upload PDFs, generate notes, practice quizzes,
+  and chat with your personal AI tutor.
+</p>
+      
 
       <div className="dashboard-card">
-        <h2>📄 Upload PDF</h2>
+  <h2>Upload Your Study Material</h2>
 
-        <input
-          type="file"
-          accept=".pdf"
-          onChange={(e) => setFile(e.target.files[0])}
-        />
+  <label htmlFor="pdf-upload" className="upload-zone">
+  <div className="upload-icon">
+    <FileUp size={64} strokeWidth={1.5} />
+  </div>
 
-        <button onClick={uploadPDF}>
-          {loading ? "Uploading..." : "Upload PDF"}
-        </button>
-      </div>
+  <h3>
+    {file ? "PDF Ready!" : "Drag & Drop your PDF here"}
+  </h3>
+
+  <p>
+    {file ? file.name : "or click anywhere to browse your files"}
+  </p>
+
+  <small>Supports PDF files</small>
+</label>
+
+  <input
+    id="pdf-upload"
+    type="file"
+    accept=".pdf"
+    className="hidden-file-input"
+    onChange={(e) => setFile(e.target.files[0])}
+  />
+
+  <button
+    className="upload-btn"
+    onClick={uploadPDF}
+    disabled={!file || loading}
+  >
+    {loading ? "Uploading..." : "Upload PDF"}
+  </button>
+</div>
+<div className="feature-grid">
+  <div className="feature-card">
+    📚
+    <h3>Smart Notes</h3>
+    <p>Generate concise AI-powered summaries.</p>
+  </div>
+
+  <div className="feature-card">
+    📝
+    <h3>Interactive Quizzes</h3>
+    <p>Practice with personalized MCQs.</p>
+  </div>
+
+  <div className="feature-card">
+    💬
+    <h3>AI Tutor</h3>
+    <p>Ask questions and understand concepts faster.</p>
+  </div>
+</div>
     </div>
+
+    
   );
 }
 
